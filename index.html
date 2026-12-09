@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Benefit Navigator helps you discover government schemes, scholarships, grants, and financial aid you qualify for — in minutes." />
+  <title>Benefit Navigator — Find Benefits You Qualify For</title>
+
+  <!-- Expressive, accessible fonts (avoid generic system stacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== SITE HEADER ========== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#landing" class="logo" data-nav="landing" aria-label="Benefit Navigator home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Benefit Navigator</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="nav-link" data-nav="how-it-works">How It Works</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+        <button type="button" class="nav-cta" data-nav="form">Check Eligibility</button>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <button type="button" class="nav-link" data-nav="how-it-works">How It Works</button>
+      <button type="button" class="nav-link" data-nav="about">About</button>
+      <button type="button" class="nav-cta" data-nav="form">Check Eligibility</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== 1. LANDING ========== -->
+    <section class="view view-landing is-active" id="view-landing" aria-label="Home">
+      <!-- Hero: one composition — brand, headline, support, CTA, atmospheric visual -->
+      <div class="hero">
+        <div class="hero-atmosphere" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="hero-brand">Benefit Navigator</p>
+          <h1 class="hero-headline">Find Benefits You Qualify For in Minutes</h1>
+          <p class="hero-support">
+            Describe your situation once. We match you with real government schemes,
+            scholarships, grants, and aid — with clear reasons and next steps.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-nav="form">
+              Check My Eligibility
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" data-nav="how-it-works">
+              See how it works
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust / How it works preview (second viewport — not in hero) -->
+      <section class="section steps-section" id="how-it-works" aria-labelledby="steps-heading">
+        <div class="section-inner">
+          <h2 id="steps-heading" class="section-title">How it works</h2>
+          <p class="section-lead">Three steps from your profile to actionable benefits.</p>
+
+          <ol class="steps-list">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3 class="step-title">Tell us about you</h3>
+              <p class="step-text">Share age, status, income, location, and what you need — in a short guided form.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3 class="step-title">AI finds matches</h3>
+              <p class="step-text">Our advisor analyzes your profile against common public benefit categories and criteria.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3 class="step-title">Apply with clarity</h3>
+              <p class="step-text">Get why you qualify, what to prepare, and where to apply — then save or download your list.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section about-section" id="about" aria-labelledby="about-heading">
+        <div class="section-inner about-grid">
+          <div>
+            <h2 id="about-heading" class="section-title">Built for people who need a clear path</h2>
+            <p class="section-lead">
+              Students, parents, job seekers, and low-income households often miss aid they already qualify for —
+              because the rules are scattered across agencies. Benefit Navigator turns your story into a focused shortlist.
+            </p>
+            <ul class="about-points">
+              <li>Plain-language explanations, not jargon</li>
+              <li>Eligibility reasons tied to your answers</li>
+              <li>Next steps and official links when available</li>
+              <li>Results you can save on this device</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-nav="form">Start your check</button>
+          </div>
+          <aside class="about-note" aria-label="Important disclaimer">
+            <h3 class="about-note-title">Important</h3>
+            <p>
+              Benefit Navigator is an informational guide. Final eligibility is decided by the issuing agency.
+              Always verify details on official government or institutional websites before applying.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ========== 2. ELIGIBILITY FORM ========== -->
+    <section class="view view-form" id="view-form" aria-label="Eligibility form" hidden>
+      <div class="form-shell">
+        <div class="form-progress" aria-hidden="true">
+          <div class="form-progress-bar" id="form-progress-bar"></div>
+        </div>
+        <p class="form-step-label" id="form-step-label">Step 1 of 2</p>
+        <h2 class="form-title" id="form-title">About you</h2>
+        <p class="form-subtitle" id="form-subtitle">Basic details help us filter the right programs.</p>
+
+        <form id="eligibility-form" novalidate>
+          <!-- Step 1: Personal basics -->
+          <fieldset class="form-step is-active" data-step="1" id="step-1">
+            <legend class="visually-hidden">Personal basics</legend>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="age">Age <span class="req">*</span></label>
+                <input type="number" id="age" name="age" min="1" max="120" required placeholder="e.g. 22" />
+                <span class="field-error" id="age-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="status">Occupation / Status <span class="req">*</span></label>
+                <select id="status" name="status" required>
+                  <option value="">Select status</option>
+                  <option value="Student">Student</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Parent">Parent / Caregiver</option>
+                  <option value="Employed">Employed</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="status-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="education">Education level <span class="req">*</span></label>
+                <select id="education" name="education" required>
+                  <option value="">Select level</option>
+                  <option value="No formal education">No formal education</option>
+                  <option value="Primary / Secondary">Primary / Secondary</option>
+                  <option value="High school / GED">High school / GED</option>
+                  <option value="Some college">Some college</option>
+                  <option value="Bachelor's degree">Bachelor's degree</option>
+                  <option value="Graduate / Professional">Graduate / Professional</option>
+                </select>
+                <span class="field-error" id="education-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="location">Country <span class="req">*</span></label>
+                <select id="location" name="location" required>
+                  <option value="">Select country</option>
+                  <option value="Afghanistan">Afghanistan</option>
+                  <option value="Albania">Albania</option>
+                  <option value="Algeria">Algeria</option>
+                  <option value="Andorra">Andorra</option>
+                  <option value="Angola">Angola</option>
+                  <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                  <option value="Argentina">Argentina</option>
+                  <option value="Armenia">Armenia</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Austria">Austria</option>
+                  <option value="Azerbaijan">Azerbaijan</option>
+                  <option value="Bahamas">Bahamas</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Barbados">Barbados</option>
+                  <option value="Belarus">Belarus</option>
+                  <option value="Belgium">Belgium</option>
+                  <option value="Belize">Belize</option>
+                  <option value="Benin">Benin</option>
+                  <option value="Bhutan">Bhutan</option>
+                  <option value="Bolivia">Bolivia</option>
+                  <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                  <option value="Botswana">Botswana</option>
+                  <option value="Brazil">Brazil</option>
+                  <option value="Brunei">Brunei</option>
+                  <option value="Bulgaria">Bulgaria</option>
+                  <option value="Burkina Faso">Burkina Faso</option>
+                  <option value="Burundi">Burundi</option>
+                  <option value="Cabo Verde">Cabo Verde</option>
+                  <option value="Cambodia">Cambodia</option>
+                  <option value="Cameroon">Cameroon</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Central African Republic">Central African Republic</option>
+                  <option value="Chad">Chad</option>
+                  <option value="Chile">Chile</option>
+                  <option value="China">China</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Comoros">Comoros</option>
+                  <option value="Congo (Congo-Brazzaville)">Congo (Congo-Brazzaville)</option>
+                  <option value="Costa Rica">Costa Rica</option>
+                  <option value="Croatia">Croatia</option>
+                  <option value="Cuba">Cuba</option>
+                  <option value="Cyprus">Cyprus</option>
+                  <option value="Czech Republic">Czech Republic</option>
+                  <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
+                  <option value="Denmark">Denmark</option>
+                  <option value="Djibouti">Djibouti</option>
+                  <option value="Dominica">Dominica</option>
+                  <option value="Dominican Republic">Dominican Republic</option>
+                  <option value="Ecuador">Ecuador</option>
+                  <option value="Egypt">Egypt</option>
+                  <option value="El Salvador">El Salvador</option>
+                  <option value="Equatorial Guinea">Equatorial Guinea</option>
+                  <option value="Eritrea">Eritrea</option>
+                  <option value="Estonia">Estonia</option>
+                  <option value="Eswatini">Eswatini</option>
+                  <option value="Ethiopia">Ethiopia</option>
+                  <option value="Fiji">Fiji</option>
+                  <option value="Finland">Finland</option>
+                  <option value="France">France</option>
+                  <option value="Gabon">Gabon</option>
+                  <option value="Gambia">Gambia</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Ghana">Ghana</option>
+                  <option value="Greece">Greece</option>
+                  <option value="Grenada">Grenada</option>
+                  <option value="Guatemala">Guatemala</option>
+                  <option value="Guinea">Guinea</option>
+                  <option value="Guinea-Bissau">Guinea-Bissau</option>
+                  <option value="Guyana">Guyana</option>
+                  <option value="Haiti">Haiti</option>
+                  <option value="Honduras">Honduras</option>
+                  <option value="Hungary">Hungary</option>
+                  <option value="Iceland">Iceland</option>
+                  <option value="India">India</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Iran">Iran</option>
+                  <option value="Iraq">Iraq</option>
+                  <option value="Ireland">Ireland</option>
+                  <option value="Israel">Israel</option>
+                  <option value="Italy">Italy</option>
+                  <option value="Ivory Coast">Ivory Coast</option>
+                  <option value="Jamaica">Jamaica</option>
+                  <option value="Japan">Japan</option>
+                  <option value="Jordan">Jordan</option>
+                  <option value="Kazakhstan">Kazakhstan</option>
+                  <option value="Kenya">Kenya</option>
+                  <option value="Kiribati">Kiribati</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Kyrgyzstan">Kyrgyzstan</option>
+                  <option value="Laos">Laos</option>
+                  <option value="Latvia">Latvia</option>
+                  <option value="Lebanon">Lebanon</option>
+                  <option value="Lesotho">Lesotho</option>
+                  <option value="Liberia">Liberia</option>
+                  <option value="Libya">Libya</option>
+                  <option value="Liechtenstein">Liechtenstein</option>
+                  <option value="Lithuania">Lithuania</option>
+                  <option value="Luxembourg">Luxembourg</option>
+                  <option value="Madagascar">Madagascar</option>
+                  <option value="Malawi">Malawi</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Maldives">Maldives</option>
+                  <option value="Mali">Mali</option>
+                  <option value="Malta">Malta</option>
+                  <option value="Marshall Islands">Marshall Islands</option>
+                  <option value="Mauritania">Mauritania</option>
+                  <option value="Mauritius">Mauritius</option>
+                  <option value="Mexico">Mexico</option>
+                  <option value="Micronesia">Micronesia</option>
+                  <option value="Moldova">Moldova</option>
+                  <option value="Monaco">Monaco</option>
+                  <option value="Mongolia">Mongolia</option>
+                  <option value="Montenegro">Montenegro</option>
+                  <option value="Morocco">Morocco</option>
+                  <option value="Mozambique">Mozambique</option>
+                  <option value="Myanmar">Myanmar</option>
+                  <option value="Namibia">Namibia</option>
+                  <option value="Nauru">Nauru</option>
+                  <option value="Nepal">Nepal</option>
+                  <option value="Netherlands">Netherlands</option>
+                  <option value="New Zealand">New Zealand</option>
+                  <option value="Nicaragua">Nicaragua</option>
+                  <option value="Niger">Niger</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="North Korea">North Korea</option>
+                  <option value="North Macedonia">North Macedonia</option>
+                  <option value="Norway">Norway</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Palau">Palau</option>
+                  <option value="Palestine">Palestine</option>
+                  <option value="Panama">Panama</option>
+                  <option value="Papua New Guinea">Papua New Guinea</option>
+                  <option value="Paraguay">Paraguay</option>
+                  <option value="Peru">Peru</option>
+                  <option value="Philippines">Philippines</option>
+                  <option value="Poland">Poland</option>
+                  <option value="Portugal">Portugal</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Romania">Romania</option>
+                  <option value="Russia">Russia</option>
+                  <option value="Rwanda">Rwanda</option>
+                  <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                  <option value="Saint Lucia">Saint Lucia</option>
+                  <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+                  <option value="Samoa">Samoa</option>
+                  <option value="San Marino">San Marino</option>
+                  <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Senegal">Senegal</option>
+                  <option value="Serbia">Serbia</option>
+                  <option value="Seychelles">Seychelles</option>
+                  <option value="Sierra Leone">Sierra Leone</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Slovakia">Slovakia</option>
+                  <option value="Slovenia">Slovenia</option>
+                  <option value="Solomon Islands">Solomon Islands</option>
+                  <option value="Somalia">Somalia</option>
+                  <option value="South Africa">South Africa</option>
+                  <option value="South Korea">South Korea</option>
+                  <option value="South Sudan">South Sudan</option>
+                  <option value="Spain">Spain</option>
+                  <option value="Sri Lanka">Sri Lanka</option>
+                  <option value="Sudan">Sudan</option>
+                  <option value="Suriname">Suriname</option>
+                  <option value="Sweden">Sweden</option>
+                  <option value="Switzerland">Switzerland</option>
+                  <option value="Syria">Syria</option>
+                  <option value="Taiwan">Taiwan</option>
+                  <option value="Tajikistan">Tajikistan</option>
+                  <option value="Tanzania">Tanzania</option>
+                  <option value="Thailand">Thailand</option>
+                  <option value="Timor-Leste">Timor-Leste</option>
+                  <option value="Togo">Togo</option>
+                  <option value="Tonga">Tonga</option>
+                  <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                  <option value="Tunisia">Tunisia</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="Turkmenistan">Turkmenistan</option>
+                  <option value="Tuvalu">Tuvalu</option>
+                  <option value="Uganda">Uganda</option>
+                  <option value="Ukraine">Ukraine</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United States">United States</option>
+                  <option value="Uruguay">Uruguay</option>
+                  <option value="Uzbekistan">Uzbekistan</option>
+                  <option value="Vanuatu">Vanuatu</option>
+                  <option value="Vatican City">Vatican City</option>
+                  <option value="Venezuela">Venezuela</option>
+                  <option value="Vietnam">Vietnam</option>
+                  <option value="Yemen">Yemen</option>
+                  <option value="Zambia">Zambia</option>
+                  <option value="Zimbabwe">Zimbabwe</option>
+                </select>
+                <span class="field-error" id="location-error" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Household & income -->
+          <fieldset class="form-step" data-step="2" id="step-2" hidden>
+            <legend class="visually-hidden">Household and income</legend>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="income">Approx. monthly income (USD) <span class="req">*</span></label>
+                <input type="number" id="income" name="income" min="0" step="1" required placeholder="e.g. 1500" />
+                <span class="field-error" id="income-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="familySize">Family / household size <span class="req">*</span></label>
+                <input type="number" id="familySize" name="familySize" min="1" max="30" required placeholder="e.g. 3" />
+                <span class="field-error" id="familySize-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label-text">Specific needs <span class="req">*</span></span>
+              <p class="field-hint">Select all that apply.</p>
+              <div class="chip-group" role="group" aria-label="Specific needs">
+                <label class="chip"><input type="checkbox" name="needs" value="Education" /> Education</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Housing" /> Housing</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Health" /> Health</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Food" /> Food</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Employment" /> Employment</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Childcare" /> Childcare</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Disability support" /> Disability support</label>
+                <label class="chip"><input type="checkbox" name="needs" value="Utilities" /> Utilities</label>
+              </div>
+              <span class="field-error" id="needs-error" role="alert"></span>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-back" hidden>Back</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Continue</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Find My Benefits</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== 3. LOADING ========== -->
+    <section class="view view-loading" id="view-loading" aria-label="Analyzing" hidden aria-live="polite">
+      <div class="loading-panel">
+        <div class="loading-orb" aria-hidden="true"></div>
+        <h2 class="loading-title">Matching you with benefits…</h2>
+        <p class="loading-text" id="loading-text">Reviewing your profile against common aid programs.</p>
+        <ul class="loading-checklist" aria-hidden="true">
+          <li class="loading-check is-on">Reading your profile</li>
+          <li class="loading-check">Checking education &amp; income filters</li>
+          <li class="loading-check">Preparing next steps</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 4. RESULTS ========== -->
+    <section class="view view-results" id="view-results" aria-label="Results" hidden>
+      <div class="results-shell">
+        <header class="results-header">
+          <div>
+            <p class="results-eyebrow">Your matches</p>
+            <h2 class="results-title" id="results-title">Benefits that may fit you</h2>
+            <p class="results-lead" id="results-lead">Based on the details you shared.</p>
+          </div>
+          <div class="results-actions">
+            <button type="button" class="btn btn-ghost" id="btn-new-search" data-nav="form">New search</button>
+            <button type="button" class="btn btn-secondary" id="btn-save">Save results</button>
+            <button type="button" class="btn btn-primary" id="btn-download">Download</button>
+          </div>
+        </header>
+
+        <div class="results-toolbar">
+          <div class="field field-inline">
+            <label for="filter-category">Filter</label>
+            <select id="filter-category">
+              <option value="all">All categories</option>
+              <option value="Education">Education</option>
+              <option value="Housing">Housing</option>
+              <option value="Health">Health</option>
+              <option value="Food">Food</option>
+              <option value="Employment">Employment</option>
+              <option value="Childcare">Childcare</option>
+              <option value="Income support">Income support</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field field-inline">
+            <label for="sort-by">Sort</label>
+            <select id="sort-by">
+              <option value="relevance">Best match</option>
+              <option value="name">Name A–Z</option>
+              <option value="category">Category</option>
+            </select>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+        </div>
+
+        <div class="results-list" id="results-list" role="list"></div>
+
+        <p class="results-empty" id="results-empty" hidden>
+          No benefits match this filter. Try another category or start a new search.
+        </p>
+
+        <p class="results-disclaimer">
+          Informational only. Confirm eligibility and deadlines with the official program before applying.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== ERROR STATE ========== -->
+    <section class="view view-error" id="view-error" aria-label="Error" hidden>
+      <div class="error-panel">
+        <h2 class="error-title">We couldn’t finish the analysis</h2>
+        <p class="error-text" id="error-text">Something went wrong. Please try again.</p>
+        <div class="error-actions">
+          <button type="button" class="btn btn-primary" id="btn-retry">Try again</button>
+          <button type="button" class="btn btn-ghost" data-nav="form">Edit answers</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notifications -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Benefit Navigator</strong> — informational guidance only. Not affiliated with any government agency.</p>
+      <p class="footer-meta">Your form answers stay in this browser unless you clear site data.</p>
+    </div>
+  </footer>
+
+  <!-- App scripts: config first, then modules, then bootstrap -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
